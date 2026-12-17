@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>間取り面積</title>
+<link rel="stylesheet" href="style.css?v=review1">
+<header>
+<h1>間取りの面積計算</h1>
+<p>部屋ごとの床面積・周長・ドアを除いた壁面積を確認できます。</p>
+</header>
+<main>
+<div class="controls">
+<label>JSON ファイル <input type="file" id="file" accept=".json,application/json">
+</label>
+<button id="demo">サンプルを表示</button>
+<span id="status" role="status">
+</span>
+</div>
+<div class="grid">
+<section>
+<h2>間取り</h2>
+<p>図または表の部屋を選択できます。</p>
+<svg id="plan" role="group" aria-label="間取り図">
+</svg>
+<p>青：部屋　濃色：壁　橙：ドア</p>
+</section>
+<section>
+<h2>部屋ごとの結果</h2>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>部屋</th>
+<th>床面積 m<sup>2</sup>
+</th>
+<th>周長 m</th>
+<th>壁長 m</th>
+<th>ドア幅 m</th>
+<th>壁面積 m<sup>2</sup>
+</th>
+</tr>
+</thead>
+<tbody id="rows">
+</tbody>
+</table>
+</div>
+<p id="selection" aria-live="polite"></p>
+<small id="breakdown"></small>
+</section>
+</div>
+<section>
+<details><summary>計算方法と前提</summary>
+<p>縮尺 96.7 px = 1.365 m、天井高 2.4 m、ドア高 2.0 m。床面積と周長は JSON の area・perimeter（ピクセル単位）を優先し、ない場合は頂点から計算します。</p>
+<p>label_id 1 を部屋、2 を壁、3 をドアとして扱います。各部屋の輪郭と重なる壁とドアの長さを求め、重複をまとめます。壁面積は「壁長 × 天井高 − 壁に重なるドア幅 × ドア高」です。線の位置ずれなどにより誤差が生じる概算です。</p>
+<p>データはこのブラウザー内だけで処理し、送信しません。</p>
+</details>
+</section>
+</main>
+<script src="app.js?v=review1">
+</script>
+</html>
